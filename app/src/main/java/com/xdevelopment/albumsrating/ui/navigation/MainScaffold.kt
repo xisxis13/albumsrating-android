@@ -84,7 +84,12 @@ fun MainScaffold(
                 }
 
                 TopAppBar(
-                    title = { Text(text = title, fontWeight = FontWeight.SemiBold) },
+                    title = {
+                        Text(
+                            text = title,
+                            style = MaterialTheme.typography.headlineSmall,
+                        )
+                    },
                     navigationIcon = {
                         if (isProfileScreen) {
                             IconButton(onClick = { navController.popBackStack() }) {

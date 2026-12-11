@@ -1,6 +1,7 @@
 package com.xdevelopment.albumsrating.ui.auth
 
 import android.content.Context
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -16,6 +17,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
@@ -24,9 +26,12 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.xdevelopment.albumsrating.R
 
 @Composable
 fun AuthLoadingScreen(
@@ -73,45 +78,81 @@ fun LoginScreen(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center,
             ) {
-                Text(
-                    text = "AlbumsRating",
-                    style = MaterialTheme.typography.headlineLarge,
-                    color = MaterialTheme.colorScheme.primary,
-                )
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally),
+                ) {
+                    Icon(
+                        modifier = Modifier
+                            .size(44.dp),
+                        painter = painterResource(R.drawable.ic_app_logo),
+                        contentDescription = "Logo AlbumsRating",
+                        tint = MaterialTheme.colorScheme.primary,
+                    )
 
-                Spacer(modifier = Modifier.height(12.dp))
+                    Text(
+                        text = "AlbumsRating",
+                        style = MaterialTheme.typography.headlineMedium,
+                        color = MaterialTheme.colorScheme.onSurface,
+                    )
+                }
 
-                Text(
-                    text = "Connectez-vous avec Google pour retrouver vos notes ou démarrer votre collection.",
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    textAlign = TextAlign.Center,
-                )
+                Spacer(modifier = Modifier.height(24.dp))
 
-                Spacer(modifier = Modifier.height(32.dp))
-
-                Button(
+                Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .heightIn(min = 52.dp),
-                    onClick = { onGoogleSignInClick(context) },
-                    enabled = !state.isSigningIn,
-                    shape = MaterialTheme.shapes.large,
+                        .clip(MaterialTheme.shapes.extraLarge)
+                        .background(MaterialTheme.colorScheme.surfaceContainer)
+                        .padding(24.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(24.dp, Alignment.CenterVertically),
                 ) {
-                    if (state.isSigningIn) {
-                        CircularProgressIndicator(
-                            modifier = Modifier
-                                .size(20.dp),
-                            strokeWidth = 2.dp,
-                            color = MaterialTheme.colorScheme.onPrimary,
-                        )
-                        Spacer(modifier = Modifier.width(12.dp))
-                        Text(text = "Connexion en cours...")
-                    } else {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth(),
+                        verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
+                    ) {
                         Text(
-                            text = "Continuer avec Google",
-                            style = MaterialTheme.typography.titleMedium,
+                            text = "Ravi de vous revoir,",
+                            style = MaterialTheme.typography.titleLarge,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            textAlign = TextAlign.Left,
                         )
+
+                        Text(
+                            text = "Connectez-vous avec Google pour retrouver vos notes ou démarrer votre collection.",
+                            style = MaterialTheme.typography.bodyLarge,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            textAlign = TextAlign.Left,
+                        )
+                    }
+
+                    Button(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 52.dp),
+                        onClick = { onGoogleSignInClick(context) },
+                        enabled = !state.isSigningIn,
+                        shape = MaterialTheme.shapes.extraLarge,
+                    ) {
+                        if (state.isSigningIn) {
+                            CircularProgressIndicator(
+                                modifier = Modifier
+                                    .size(20.dp),
+                                strokeWidth = 2.dp,
+                                color = MaterialTheme.colorScheme.outline,
+                            )
+                            Spacer(modifier = Modifier.width(12.dp))
+                            Text(text = "Connexion en cours...")
+                        } else {
+                            Text(
+                                text = "Continuer avec Google",
+                                style = MaterialTheme.typography.titleMedium,
+                            )
+                        }
                     }
                 }
 
@@ -122,11 +163,11 @@ fun LoginScreen(
                         modifier = Modifier
                             .fillMaxWidth(),
                         color = MaterialTheme.colorScheme.errorContainer,
-                        shape = MaterialTheme.shapes.medium,
+                        shape = MaterialTheme.shapes.large,
                     ) {
                         Row(
                             modifier = Modifier
-                                .padding(horizontal = 16.dp, vertical = 12.dp),
+                                .padding(horizontal = 16.dp, vertical = 4.dp),
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.SpaceBetween,
                         ) {
@@ -142,6 +183,7 @@ fun LoginScreen(
                             ) {
                                 Text(
                                     text = "OK",
+                                    style = MaterialTheme.typography.labelLarge,
                                     color = MaterialTheme.colorScheme.onErrorContainer,
                                 )
                             }
