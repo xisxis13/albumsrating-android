@@ -107,4 +107,5 @@ dependencies {
     // Tests unitaires
     testImplementation(libs.turbine)
     testImplementation(libs.kotlinx.coroutines.test)
+    testImplementation(libs.mockk)
 }
