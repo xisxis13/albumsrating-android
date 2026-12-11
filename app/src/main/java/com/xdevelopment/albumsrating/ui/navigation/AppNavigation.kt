@@ -11,10 +11,12 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import com.xdevelopment.albumsrating.R
 import com.xdevelopment.albumsrating.domain.model.UserSession
 import com.xdevelopment.albumsrating.ui.profile.ProfileScreen
 
@@ -32,21 +34,21 @@ fun AppNavigation(
     ) {
         composable<Routes.Home> {
             PlaceholderScreen(
-                title = "Accueil",
+                title = stringResource(R.string.app_section_home),
                 subtitle = "Bienvenue ${session.user.displayName ?: session.user.email ?: ""}",
             )
         }
 
         composable<Routes.Search> {
             PlaceholderScreen(
-                title = "Recherche",
+                title = stringResource(R.string.app_section_search),
                 subtitle = "Catalogue d'albums à venir",
             )
         }
 
         composable<Routes.Collection> {
             PlaceholderScreen(
-                title = "Collection",
+                title = stringResource(R.string.app_section_collection),
                 subtitle = "Tes albums notés et favoris",
             )
         }

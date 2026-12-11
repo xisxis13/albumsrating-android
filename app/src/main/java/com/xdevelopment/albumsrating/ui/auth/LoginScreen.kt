@@ -29,6 +29,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.xdevelopment.albumsrating.R
@@ -93,7 +94,7 @@ fun LoginScreen(
                     )
 
                     Text(
-                        text = "AlbumsRating",
+                        text = stringResource(R.string.app_name),
                         style = MaterialTheme.typography.headlineMedium,
                         color = MaterialTheme.colorScheme.onSurface,
                     )
@@ -116,14 +117,14 @@ fun LoginScreen(
                         verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
                     ) {
                         Text(
-                            text = "Ravi de vous revoir,",
+                            text = stringResource(R.string.happy_to_see_you_back),
                             style = MaterialTheme.typography.titleLarge,
                             color = MaterialTheme.colorScheme.onSurface,
                             textAlign = TextAlign.Left,
                         )
 
                         Text(
-                            text = "Connectez-vous avec Google pour retrouver vos notes ou démarrer votre collection.",
+                            text = stringResource(R.string.log_in_message),
                             style = MaterialTheme.typography.bodyLarge,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             textAlign = TextAlign.Left,
@@ -146,10 +147,10 @@ fun LoginScreen(
                                 color = MaterialTheme.colorScheme.outline,
                             )
                             Spacer(modifier = Modifier.width(12.dp))
-                            Text(text = "Connexion en cours...")
+                            Text(text = stringResource(R.string.btn_load_log_in),)
                         } else {
                             Text(
-                                text = "Continuer avec Google",
+                                text = stringResource(R.string.btn_label_log_in),
                                 style = MaterialTheme.typography.titleMedium,
                             )
                         }
@@ -167,7 +168,7 @@ fun LoginScreen(
                     ) {
                         Row(
                             modifier = Modifier
-                                .padding(horizontal = 16.dp, vertical = 4.dp),
+                                .padding(start = 16.dp, end = 12.dp, top = 4.dp, bottom = 4.dp),
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.SpaceBetween,
                         ) {
@@ -182,7 +183,7 @@ fun LoginScreen(
                                 onClick = onDismissError,
                             ) {
                                 Text(
-                                    text = "OK",
+                                    text = stringResource(R.string.btn_ok),
                                     style = MaterialTheme.typography.labelLarge,
                                     color = MaterialTheme.colorScheme.onErrorContainer,
                                 )

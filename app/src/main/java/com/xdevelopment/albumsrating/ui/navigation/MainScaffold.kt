@@ -37,6 +37,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavDestination.Companion.hasRoute
@@ -44,6 +45,7 @@ import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import coil3.compose.AsyncImage
+import com.xdevelopment.albumsrating.R
 import com.xdevelopment.albumsrating.domain.model.UserSession
 
 @Composable
@@ -77,10 +79,10 @@ fun MainScaffold(
         topBar = {
             if (isCompact) {
                 val title = if (isProfileScreen) {
-                    "Profil"
+                    stringResource(R.string.app_section_profile)
                 } else {
                     BottomNavItem.entries.find { currentDestination?.hasRoute(it.route::class) == true }?.label
-                        ?: "AlbumsRating"
+                        ?: stringResource(R.string.app_name)
                 }
 
                 TopAppBar(
@@ -93,7 +95,7 @@ fun MainScaffold(
                     navigationIcon = {
                         if (isProfileScreen) {
                             IconButton(onClick = { navController.popBackStack() }) {
-                                Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Retour")
+                                Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = stringResource(R.string.btn_back))
                             }
                         }
                     },
@@ -151,7 +153,7 @@ fun MainScaffold(
                     header = {
                         Icon(
                             imageVector = Icons.Rounded.Star,
-                            contentDescription = "AlbumsRating",
+                            contentDescription = stringResource(R.string.app_name),
                             tint = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.padding(vertical = 12.dp),
                         )
@@ -240,7 +242,7 @@ private fun UserAvatar(
         if (!avatarUrl.isNullOrBlank()) {
             AsyncImage(
                 model = avatarUrl,
-                contentDescription = "Profil",
+                contentDescription = stringResource(R.string.app_section_profile),
                 contentScale = ContentScale.Crop,
                 modifier = Modifier
                     .fillMaxSize()
@@ -264,7 +266,7 @@ private fun UserAvatar(
                 } else {
                     Icon(
                         imageVector = Icons.Rounded.Person,
-                        contentDescription = "Profil",
+                        contentDescription = stringResource(R.string.app_section_profile),
                         tint = MaterialTheme.colorScheme.onPrimaryContainer,
                         modifier = Modifier.size(20.dp),
                     )

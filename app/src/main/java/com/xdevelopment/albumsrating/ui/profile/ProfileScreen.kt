@@ -16,7 +16,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.xdevelopment.albumsrating.R
 import com.xdevelopment.albumsrating.domain.model.UserSession
 
 @Composable
@@ -32,7 +34,7 @@ fun ProfileScreen(
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(
-            text = "Profil",
+            text = stringResource(R.string.app_section_profile),
             style = MaterialTheme.typography.headlineMedium,
         )
 
@@ -62,7 +64,7 @@ fun ProfileScreen(
                 contentDescription = null
             )
             Spacer(modifier = Modifier.width(8.dp))
-            Text(text = "Se déconnecter")
+            Text(text = stringResource(R.string.btn_label_log_out))
         }
     }
 }

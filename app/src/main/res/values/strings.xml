@@ -1,3 +1,19 @@
 <resources>
     <string name="app_name">AlbumsRating</string>
+
+    <string name="happy_to_see_you_back">Ravi de vous revoir,</string>
+    <string name="log_in_message">Connectez-vous avec Google pour retrouver vos notes ou démarrer votre collection.</string>
+
+    <!-- App sections -->
+    <string name="app_section_home">Accueil</string>
+    <string name="app_section_search">Recherche</string>
+    <string name="app_section_collection">Collection</string>
+    <string name="app_section_profile">Profil</string>
+
+    <!-- Button label -->
+    <string name="btn_ok">OK</string>
+    <string name="btn_back">Retour</string>
+    <string name="btn_label_log_in">Continuer avec Google</string>
+    <string name="btn_load_log_in">Connexion en cours...</string>
+    <string name="btn_label_log_out">Se déconnecter</string>
 </resources>
