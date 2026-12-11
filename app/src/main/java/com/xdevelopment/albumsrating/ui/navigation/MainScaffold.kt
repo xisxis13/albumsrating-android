@@ -7,12 +7,14 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.rounded.Menu
 import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material.icons.rounded.Star
 import androidx.compose.material3.Icon
@@ -37,6 +39,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -47,6 +50,7 @@ import androidx.navigation.compose.rememberNavController
 import coil3.compose.AsyncImage
 import com.xdevelopment.albumsrating.R
 import com.xdevelopment.albumsrating.domain.model.UserSession
+import kotlinx.coroutines.flow.MutableStateFlow
 
 @Composable
 fun MainScaffold(
@@ -62,6 +66,7 @@ fun MainScaffold(
     val isCompact = windowWidthSizeClass == WindowWidthSizeClass.Compact
     val isProfileScreen = currentDestination?.hasRoute<Routes.Profile>() == true
     val showBottomBar = isCompact && !isProfileScreen
+    val showNavigationRail = MutableStateFlow(true)
 
     val onNavigate: (Routes) -> Unit = { route ->
         navController.navigate(route) {
@@ -152,11 +157,14 @@ fun MainScaffold(
                     contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
                     header = {
                         Icon(
-                            imageVector = Icons.Rounded.Star,
-                            contentDescription = stringResource(R.string.app_name),
+                            modifier = Modifier
+                                .size(40.dp),
+                            painter = painterResource(R.drawable.ic_app_logo),
+                            contentDescription = "Logo AlbumsRating",
                             tint = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.padding(vertical = 12.dp),
                         )
+
+                        Spacer(modifier = Modifier.height(24.dp))
                     },
                 ) {
                     BottomNavItem.entries.forEach { item ->
