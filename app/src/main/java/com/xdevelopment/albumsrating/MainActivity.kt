@@ -4,70 +4,61 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.material3.windowsizeclass.ExperimentalMaterial3WindowSizeClassApi
+import androidx.compose.material3.windowsizeclass.WindowWidthSizeClass
+import androidx.compose.material3.windowsizeclass.calculateWindowSizeClass
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
-import com.xdevelopment.albumsrating.domain.model.AppError
+import androidx.hilt.navigation.compose.hiltViewModel
+import com.xdevelopment.albumsrating.ui.auth.AuthLoadingScreen
+import com.xdevelopment.albumsrating.ui.auth.AuthUiState
+import com.xdevelopment.albumsrating.ui.auth.AuthViewModel
+import com.xdevelopment.albumsrating.ui.auth.LoginScreen
+import com.xdevelopment.albumsrating.ui.navigation.MainScaffold
 import com.xdevelopment.albumsrating.ui.theme.AlbumsRatingTheme
 import dagger.hilt.android.AndroidEntryPoint
-import io.github.jan.supabase.SupabaseClient
-import io.github.jan.supabase.auth.auth
-import jakarta.inject.Inject
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
-    @Inject
-    lateinit var supabaseClient: SupabaseClient
 
+    @OptIn(ExperimentalMaterial3WindowSizeClassApi::class)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
             AlbumsRatingTheme {
-                var statusText by remember { mutableStateOf("Test Supabase en cours...") }
-
-                LaunchedEffect(Unit) {
-                    statusText = try {
-                        val user = supabaseClient.auth.currentUserOrNull()
-                        if (user != null) {
-                            "Connexion OK - Session active (${user.email ?: user.id})"
-                        } else {
-                            "Connexion OK — Client initialisé (aucune session active)"
-                        }
-                    } catch (e: Exception) {
-                        val appError = AppError.fromThrowable(e)
-                        "Échec : ${appError.message}"
-                    }
-                }
-
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Column(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .padding(innerPadding)
-                            .padding(24.dp),
-                        verticalArrangement = Arrangement.Center,
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                    ) {
-                        Text(
-                            text = statusText,
-                            style = MaterialTheme.typography.bodyLarge,
-                        )
-                    }
-                }
+                val windowSizeClass = calculateWindowSizeClass(this)
+                AppRoot(windowWidthSizeClass = windowSizeClass.widthSizeClass)
             }
+        }
+    }
+}
+
+@Composable
+private fun AppRoot(
+    windowWidthSizeClass: WindowWidthSizeClass,
+    authViewModel: AuthViewModel = hiltViewModel()
+) {
+    val uiState by authViewModel.uiState.collectAsState()
+
+    when (val state = uiState) {
+        AuthUiState.Loading -> {
+            AuthLoadingScreen()
+        }
+        is AuthUiState.Unauthenticated -> {
+            LoginScreen(
+                state = state,
+                onGoogleSignInClick = authViewModel::onGoogleSignInClick,
+                onDismissError = authViewModel::clearError
+            )
+        }
+        is AuthUiState.Authenticated -> {
+            MainScaffold(
+                session = state.session,
+                windowWidthSizeClass = windowWidthSizeClass,
+                onSignOutClick = authViewModel::onSignOutClick
+            )
         }
     }
 }
