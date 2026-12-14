@@ -1,6 +1,8 @@
-package com.xdevelopment.albumsrating.data.remote
+package com.xdevelopment.albumsrating.data.remote.module
 
 import com.xdevelopment.albumsrating.data.repository.AuthRepositoryImpl
+import com.xdevelopment.albumsrating.data.repository.AlbumRepositoryImpl
+import com.xdevelopment.albumsrating.domain.repository.AlbumRepository
 import com.xdevelopment.albumsrating.domain.repository.AuthRepository
 import dagger.Binds
 import dagger.Module
@@ -17,5 +19,11 @@ abstract class RepositoryModule {
     abstract fun bindAuthRepository(
         impl: AuthRepositoryImpl,
     ): AuthRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindAlbumRepository(
+        impl: AlbumRepositoryImpl,
+    ): AlbumRepository
 
 }

@@ -1,4 +1,4 @@
-package com.xdevelopment.albumsrating.data.remote
+package com.xdevelopment.albumsrating.data.remote.module
 
 import com.xdevelopment.albumsrating.BuildConfig
 import dagger.Module
