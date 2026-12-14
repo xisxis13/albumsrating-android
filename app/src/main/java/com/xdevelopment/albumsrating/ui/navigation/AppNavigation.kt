@@ -41,7 +41,11 @@ fun AppNavigation(
         }
 
         composable<Routes.Search> {
-            SearchScreen()
+            SearchScreen(
+                onNavigateToAlbum = { albumId ->
+                    // TODO: Add route to album details
+                }
+            )
         }
 
         composable<Routes.Collection> {
