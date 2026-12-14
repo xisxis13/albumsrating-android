@@ -8,21 +8,17 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.rounded.Menu
 import androidx.compose.material.icons.rounded.Person
-import androidx.compose.material.icons.rounded.Star
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
-import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.NavigationRail
 import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.NavigationRailItemDefaults
@@ -50,7 +46,7 @@ import androidx.navigation.compose.rememberNavController
 import coil3.compose.AsyncImage
 import com.xdevelopment.albumsrating.R
 import com.xdevelopment.albumsrating.domain.model.UserSession
-import kotlinx.coroutines.flow.MutableStateFlow
+import com.xdevelopment.albumsrating.ui.component.FloatingNavigationBar
 
 @Composable
 fun MainScaffold(
@@ -66,7 +62,6 @@ fun MainScaffold(
     val isCompact = windowWidthSizeClass == WindowWidthSizeClass.Compact
     val isProfileScreen = currentDestination?.hasRoute<Routes.Profile>() == true
     val showBottomBar = isCompact && !isProfileScreen
-    val showNavigationRail = MutableStateFlow(true)
 
     val onNavigate: (Routes) -> Unit = { route ->
         navController.navigate(route) {
@@ -118,29 +113,13 @@ fun MainScaffold(
         },
         bottomBar = {
             if (showBottomBar) {
-                NavigationBar {
-                    BottomNavItem.entries.forEach { item ->
-                        val selected = currentDestination?.hasRoute(item.route::class) == true
-                        NavigationBarItem(
-                            selected = selected,
-                            onClick = { onNavigate(item.route) },
-                            colors = NavigationBarItemDefaults.colors(
-                                indicatorColor = MaterialTheme.colorScheme.primaryContainer,
-                                selectedIconColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                                selectedTextColor = MaterialTheme.colorScheme.primary,
-                                unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                                unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                            ),
-                            icon = {
-                                Icon(
-                                    imageVector = if (selected) item.selectedIcon else item.unselectedIcon,
-                                    contentDescription = item.label,
-                                )
-                            },
-                            label = { Text(item.label) },
-                        )
-                    }
-                }
+                FloatingNavigationBar(
+                    modifier = Modifier
+                        .navigationBarsPadding()
+                        .padding(bottom = 8.dp),
+                    currentDestination = currentDestination,
+                    onNavigate = onNavigate,
+                )
             }
         },
     ) { innerPadding ->
@@ -160,7 +139,7 @@ fun MainScaffold(
                             modifier = Modifier
                                 .size(40.dp),
                             painter = painterResource(R.drawable.ic_app_logo),
-                            contentDescription = "Logo AlbumsRating",
+                            contentDescription = stringResource(R.string.logo_app_name),
                             tint = MaterialTheme.colorScheme.primary,
                         )
 

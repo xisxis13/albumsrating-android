@@ -1,5 +1,6 @@
 <resources>
     <string name="app_name">AlbumsRating</string>
+    <string name="logo_app_name">Logo AlbumsRating</string>
 
     <string name="happy_to_see_you_back">Ravi de vous revoir,</string>
     <string name="log_in_message">Connectez-vous avec Google pour retrouver vos notes ou démarrer votre collection.</string>
