@@ -1,4 +1,4 @@
-package com.xdevelopment.albumsrating.ui.profile
+package com.xdevelopment.albumsrating.ui.screen.profile
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column

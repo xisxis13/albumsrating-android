@@ -11,10 +11,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.hilt.navigation.compose.hiltViewModel
-import com.xdevelopment.albumsrating.ui.auth.AuthLoadingScreen
-import com.xdevelopment.albumsrating.ui.auth.AuthUiState
-import com.xdevelopment.albumsrating.ui.auth.AuthViewModel
-import com.xdevelopment.albumsrating.ui.auth.LoginScreen
+import com.xdevelopment.albumsrating.ui.screen.auth.AuthLoadingScreen
+import com.xdevelopment.albumsrating.ui.screen.auth.AuthUiState
+import com.xdevelopment.albumsrating.ui.screen.auth.AuthViewModel
+import com.xdevelopment.albumsrating.ui.screen.auth.LoginScreen
 import com.xdevelopment.albumsrating.ui.navigation.MainScaffold
 import com.xdevelopment.albumsrating.ui.theme.AlbumsRatingTheme
 import dagger.hilt.android.AndroidEntryPoint

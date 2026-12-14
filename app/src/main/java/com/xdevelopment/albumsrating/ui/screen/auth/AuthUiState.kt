@@ -1,4 +1,4 @@
-package com.xdevelopment.albumsrating.ui.auth
+package com.xdevelopment.albumsrating.ui.screen.auth
 
 import com.xdevelopment.albumsrating.domain.model.AppError
 import com.xdevelopment.albumsrating.domain.model.UserSession

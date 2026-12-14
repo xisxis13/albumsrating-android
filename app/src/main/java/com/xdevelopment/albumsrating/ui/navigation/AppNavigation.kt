@@ -18,7 +18,8 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import com.xdevelopment.albumsrating.R
 import com.xdevelopment.albumsrating.domain.model.UserSession
-import com.xdevelopment.albumsrating.ui.profile.ProfileScreen
+import com.xdevelopment.albumsrating.ui.screen.profile.ProfileScreen
+import com.xdevelopment.albumsrating.ui.screen.search.SearchScreen
 
 @Composable
 fun AppNavigation(
@@ -40,10 +41,7 @@ fun AppNavigation(
         }
 
         composable<Routes.Search> {
-            PlaceholderScreen(
-                title = stringResource(R.string.app_section_search),
-                subtitle = "Catalogue d'albums à venir",
-            )
+            SearchScreen()
         }
 
         composable<Routes.Collection> {

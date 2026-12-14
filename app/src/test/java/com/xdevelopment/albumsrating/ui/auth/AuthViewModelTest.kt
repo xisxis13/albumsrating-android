@@ -6,6 +6,8 @@ import com.xdevelopment.albumsrating.domain.model.AppError
 import com.xdevelopment.albumsrating.domain.model.AuthUser
 import com.xdevelopment.albumsrating.domain.model.UserSession
 import com.xdevelopment.albumsrating.domain.repository.AuthRepository
+import com.xdevelopment.albumsrating.ui.screen.auth.AuthUiState
+import com.xdevelopment.albumsrating.ui.screen.auth.AuthViewModel
 import com.xdevelopment.albumsrating.util.MainDispatcherRule
 import io.mockk.coEvery
 import io.mockk.coVerify
