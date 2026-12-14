@@ -23,4 +23,5 @@
     <string name="searchbar_placeholder">Titre d\'album ou artiste</string>
     <string name="search_idle_state">Commencez à taper pour découvrir de nouveaux albums</string>
     <string name="search_empty_state_title">Aucun résultat</string>
+    <string name="search_load_more">Charger plus de résultats</string>
 </resources>

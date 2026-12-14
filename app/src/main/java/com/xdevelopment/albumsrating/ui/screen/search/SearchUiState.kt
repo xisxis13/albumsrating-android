@@ -11,6 +11,7 @@ sealed interface SearchUiState {
         val albums: List<SearchAlbum>,
         val canLoadMore: Boolean = false,
         val isLoadingMore: Boolean = false,
+        val loadMoreError: String? = null,
     ) : SearchUiState
 
     data class Empty(

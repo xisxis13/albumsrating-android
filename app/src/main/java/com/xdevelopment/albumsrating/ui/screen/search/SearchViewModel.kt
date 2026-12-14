@@ -26,17 +26,50 @@ class SearchViewModel @Inject constructor(
     val uiState: StateFlow<SearchUiState> = _uiState.asStateFlow()
 
     private var searchJob: Job? = null
+    private var activeSearchQuery: String? = null
+    private var nextOffset = 0
 
-    fun fetchAlbums() {
-        searchJob?.cancel()
+    fun loadMore() {
+        val currentState = _uiState.value as? SearchUiState.Success ?: return
+        val currentQuery = _query.value
+        if (!currentState.canLoadMore ||
+            currentState.isLoadingMore ||
+            activeSearchQuery != currentQuery
+        ) {
+            return
+        }
+
+        _uiState.value = currentState.copy(isLoadingMore = true, loadMoreError = null)
         searchJob = viewModelScope.launch {
-            performSearch(_query.value)
+            val result = albumRepository.searchAlbum(currentQuery, nextOffset)
+            if (_query.value != currentQuery) return@launch
+
+            result.onSuccess { searchAlbumsResult ->
+                val latestState = _uiState.value as? SearchUiState.Success ?: return@onSuccess
+                nextOffset = searchAlbumsResult.offset + searchAlbumsResult.items.size
+                _uiState.value = latestState.copy(
+                    albums = latestState.albums + searchAlbumsResult.items,
+                    canLoadMore = searchAlbumsResult.items.isNotEmpty() &&
+                            nextOffset < searchAlbumsResult.total,
+                    isLoadingMore = false,
+                )
+            }
+
+            result.onFailure { exception ->
+                Log.w(TAG, "Loading more albums failed (${exception.javaClass.simpleName})")
+                val latestState = _uiState.value as? SearchUiState.Success ?: return@onFailure
+                _uiState.value = latestState.copy(
+                    isLoadingMore = false,
+                    loadMoreError = LOAD_MORE_ERROR_MESSAGE,
+                )
+            }
         }
     }
 
     fun onQueryChange(query: String) {
         _query.value = query
         searchJob?.cancel()
+        activeSearchQuery = null
 
         if (query.isBlank()) {
             _uiState.value = SearchUiState.Idle
@@ -53,28 +86,32 @@ class SearchViewModel @Inject constructor(
         _uiState.value = SearchUiState.Loading
 
         val result = albumRepository.searchAlbum(query)
+        if (_query.value != query) return
 
         result.onSuccess { searchAlbumsResult ->
-            _uiState.value = if (searchAlbumsResult.items.isEmpty()) {
-                SearchUiState.Empty(query)
+            if (searchAlbumsResult.items.isEmpty()) {
+                _uiState.value = SearchUiState.Empty(query)
+                activeSearchQuery = null
             } else {
+                nextOffset = searchAlbumsResult.offset + searchAlbumsResult.items.size
+                activeSearchQuery = query
                 SearchUiState.Success(
                     albums = searchAlbumsResult.items,
-                    canLoadMore = false,
-                    isLoadingMore = false,
-                )
+                    canLoadMore = nextOffset < searchAlbumsResult.total,
+                ).also { _uiState.value = it }
             }
         }
 
         result.onFailure { exception ->
             Log.w(TAG, "Album search failed in UI flow (${exception.javaClass.simpleName})")
             _uiState.value = SearchUiState.Error("Impossible de récupérer les albums correspondant à la recherche.")
+            activeSearchQuery = null
         }
     }
 
     private companion object {
         const val TAG = "SearchViewModel"
         const val SEARCH_DEBOUNCE_MS = 350L
+        const val LOAD_MORE_ERROR_MESSAGE = "Impossible de charger plus d’albums. Réessayez."
     }
-
 }

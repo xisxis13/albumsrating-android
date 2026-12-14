@@ -19,14 +19,14 @@ class AlbumRepositoryImpl @Inject constructor(
     private val supabaseClient: SupabaseClient,
 ) : AlbumRepository {
 
-    override suspend fun searchAlbum(query: String, offset: Int): Result<SearchAlbumsResult> =
+    override suspend fun searchAlbum(query: String, offset: Int?): Result<SearchAlbumsResult> =
         try {
             val functions = supabaseClient.functions
             val response = functions.invoke(
                 function = "search-albums",
                 body = SearchAlbumsRequest(
                     q = query.trim(),
-                    offset = offset.coerceAtLeast(0),
+                    offset = offset?.coerceAtLeast(0) ?: 0,
                 ),
                 headers = Headers.build {
                     append(HttpHeaders.ContentType, ContentType.Application.Json.toString())

@@ -18,9 +18,11 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.MusicOff
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -124,6 +126,7 @@ fun SearchScreen(
                             .fillMaxSize()
                             .padding(8.dp),
                         verticalArrangement = Arrangement.spacedBy(4.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
                         item {
                             Spacer(modifier = Modifier.height(16.dp))
@@ -134,6 +137,35 @@ fun SearchScreen(
                                 onNavigate = { onNavigateToAlbum(album.spotifyId) },
                                 album = album,
                             )
+                        }
+
+                        if (state.loadMoreError != null) {
+                            item {
+                                Text(
+                                    text = state.loadMoreError,
+                                    modifier = Modifier.fillMaxWidth(),
+                                    color = MaterialTheme.colorScheme.error,
+                                    textAlign = TextAlign.Center,
+                                )
+                            }
+                        }
+
+                        if (state.canLoadMore) {
+                            item {
+                                OutlinedButton(
+                                    onClick = { viewModel.loadMore() },
+                                    enabled = !state.isLoadingMore,
+                                ) {
+                                    if (state.isLoadingMore) {
+                                        CircularProgressIndicator(
+                                            modifier = Modifier.size(18.dp),
+                                            strokeWidth = 2.dp,
+                                        )
+                                    } else {
+                                        Text(stringResource(R.string.search_load_more))
+                                    }
+                                }
+                            }
                         }
 
                         item {
