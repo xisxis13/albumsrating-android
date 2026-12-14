@@ -194,6 +194,7 @@ fun MainScaffold(
                     AppNavigation(
                         navController = navController,
                         session = session,
+                        isCompact = isCompact,
                         onSignOutClick = onSignOutClick,
                         modifier = Modifier.fillMaxSize(),
                     )

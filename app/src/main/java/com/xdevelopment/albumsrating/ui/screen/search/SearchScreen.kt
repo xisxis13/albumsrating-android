@@ -44,11 +44,11 @@ import com.xdevelopment.albumsrating.domain.model.SearchAlbum
 import com.xdevelopment.albumsrating.ui.component.CustomSearchBar
 import com.xdevelopment.albumsrating.ui.component.EmptyState
 
-// TODO: Adapt style for foldable phone and tablet
 @Composable
 fun SearchScreen(
     modifier: Modifier = Modifier,
     viewModel: SearchViewModel = hiltViewModel(),
+    isCompact: Boolean,
     onNavigateToAlbum: (String) -> Unit,
 ) {
     val query by viewModel.query.collectAsStateWithLifecycle()
@@ -61,11 +61,17 @@ fun SearchScreen(
     ) {
         CustomSearchBar(
             modifier = Modifier
-                .padding(horizontal = 8.dp),
+                .padding(horizontal = 8.dp)
+                .padding(top = 8.dp),
             value = query,
             onValueChange = viewModel::onQueryChange,
             onCrossClick = { viewModel.onQueryChange("") },
             placeHolder = stringResource(R.string.searchbar_placeholder),
+            backgroundColor = if (isCompact) {
+                MaterialTheme.colorScheme.surfaceContainerHigh
+            } else {
+                MaterialTheme.colorScheme.surfaceContainerLow
+            },
             keyboardOptions = KeyboardOptions(
                 keyboardType = KeyboardType.Text,
                 imeAction = ImeAction.Search,
@@ -74,8 +80,6 @@ fun SearchScreen(
                 onSearch = { viewModel.onQueryChange(query) }
             ),
         )
-
-        Spacer(modifier = Modifier.height(16.dp))
 
         Box(
             modifier = Modifier
@@ -121,6 +125,10 @@ fun SearchScreen(
                             .padding(8.dp),
                         verticalArrangement = Arrangement.spacedBy(4.dp),
                     ) {
+                        item {
+                            Spacer(modifier = Modifier.height(16.dp))
+                        }
+
                         items(state.albums) { album ->
                             SearchAlbumRowItem(
                                 onNavigate = { onNavigateToAlbum(album.spotifyId) },

@@ -32,12 +32,13 @@ fun CustomSearchBar(
     onValueChange: (String) -> Unit,
     onCrossClick: () -> Unit,
     placeHolder: String,
+    backgroundColor: Color,
     keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
     keyboardActions: KeyboardActions = KeyboardActions.Default,
 ) {
     Surface(
         shape = CircleShape,
-        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+        color = backgroundColor,
         modifier = modifier.fillMaxWidth().height(56.dp)
     ) {
         TextField(

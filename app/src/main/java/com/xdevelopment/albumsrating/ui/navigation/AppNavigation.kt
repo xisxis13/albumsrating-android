@@ -26,6 +26,7 @@ fun AppNavigation(
     modifier: Modifier = Modifier,
     navController: NavHostController,
     session: UserSession,
+    isCompact: Boolean,
     onSignOutClick: () -> Unit,
 ) {
     NavHost(
@@ -42,6 +43,7 @@ fun AppNavigation(
 
         composable<Routes.Search> {
             SearchScreen(
+                isCompact = isCompact,
                 onNavigateToAlbum = { albumId ->
                     // TODO: Add route to album details
                 }
