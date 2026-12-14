@@ -61,7 +61,7 @@ fun MainScaffold(
 
     val isCompact = windowWidthSizeClass == WindowWidthSizeClass.Compact
     val isProfileScreen = currentDestination?.hasRoute<Routes.Profile>() == true
-    val showBottomBar = isCompact && !isProfileScreen
+    val showBottomBar = isCompact
 
     val onNavigate: (Routes) -> Unit = { route ->
         navController.navigate(route) {
@@ -111,98 +111,103 @@ fun MainScaffold(
                 )
             }
         },
-        bottomBar = {
-            if (showBottomBar) {
-                FloatingNavigationBar(
-                    modifier = Modifier
-                        .navigationBarsPadding()
-                        .padding(bottom = 8.dp),
-                    currentDestination = currentDestination,
-                    onNavigate = onNavigate,
-                )
-            }
-        },
     ) { innerPadding ->
-        Row(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(innerPadding),
+        Box(
+            Modifier
+                .fillMaxSize(),
         ) {
-            if (!isCompact) {
-                NavigationRail(
-                    modifier = Modifier
-                        .fillMaxHeight(),
-                    containerColor = Color.Transparent,
-                    contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                    header = {
-                        Icon(
-                            modifier = Modifier
-                                .size(40.dp),
-                            painter = painterResource(R.drawable.ic_app_logo),
-                            contentDescription = stringResource(R.string.logo_app_name),
-                            tint = MaterialTheme.colorScheme.primary,
-                        )
+            Row(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(top = innerPadding.calculateTopPadding()),
+            ) {
+                if (!isCompact) {
+                    NavigationRail(
+                        modifier = Modifier
+                            .fillMaxHeight(),
+                        containerColor = Color.Transparent,
+                        contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                        header = {
+                            Icon(
+                                modifier = Modifier
+                                    .size(40.dp),
+                                painter = painterResource(R.drawable.ic_app_logo),
+                                contentDescription = stringResource(R.string.logo_app_name),
+                                tint = MaterialTheme.colorScheme.primary,
+                            )
 
-                        Spacer(modifier = Modifier.height(24.dp))
-                    },
-                ) {
-                    BottomNavItem.entries.forEach { item ->
-                        val selected = currentDestination?.hasRoute(item.route::class) == true
-                        NavigationRailItem(
-                            selected = selected,
-                            onClick = { onNavigate(item.route) },
-                            colors = NavigationRailItemDefaults.colors(
-                                indicatorColor = MaterialTheme.colorScheme.primaryContainer,
-                                selectedIconColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                                selectedTextColor = MaterialTheme.colorScheme.primary,
-                                unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                                unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                            ),
-                            icon = {
-                                Icon(
-                                    imageVector = if (selected) item.selectedIcon else item.unselectedIcon,
-                                    contentDescription = item.label,
-                                )
-                            },
-                            label = { Text(item.label) },
+                            Spacer(modifier = Modifier.height(24.dp))
+                        },
+                    ) {
+                        BottomNavItem.entries.forEach { item ->
+                            val selected = currentDestination?.hasRoute(item.route::class) == true
+                            NavigationRailItem(
+                                selected = selected,
+                                onClick = { onNavigate(item.route) },
+                                colors = NavigationRailItemDefaults.colors(
+                                    indicatorColor = MaterialTheme.colorScheme.primaryContainer,
+                                    selectedIconColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                                    selectedTextColor = MaterialTheme.colorScheme.primary,
+                                    unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                                ),
+                                icon = {
+                                    Icon(
+                                        imageVector = if (selected) item.selectedIcon else item.unselectedIcon,
+                                        contentDescription = item.label,
+                                    )
+                                },
+                                label = { Text(item.label) },
+                            )
+                        }
+
+                        Spacer(modifier = Modifier.weight(1f))
+
+                        UserAvatar(
+                            avatarUrl = session.user.avatarUrl,
+                            displayName = session.user.displayName,
+                            isSelected = isProfileScreen,
+                            onClick = { onNavigate(Routes.Profile) },
+                            modifier = Modifier.padding(bottom = 16.dp),
                         )
                     }
+                }
 
-                    Spacer(modifier = Modifier.weight(1f))
-
-                    UserAvatar(
-                        avatarUrl = session.user.avatarUrl,
-                        displayName = session.user.displayName,
-                        isSelected = isProfileScreen,
-                        onClick = { onNavigate(Routes.Profile) },
-                        modifier = Modifier.padding(bottom = 16.dp),
+                Surface(
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight()
+                        .then(
+                            if (isCompact) {
+                                Modifier
+                            } else {
+                                Modifier.padding(top = 12.dp, end = 12.dp, bottom = 12.dp)
+                            }
+                        ),
+                    shape = if (isCompact) RectangleShape else RoundedCornerShape(24.dp),
+                    color = if (isCompact) {
+                        MaterialTheme.colorScheme.surface
+                    } else {
+                        MaterialTheme.colorScheme.surfaceContainerLowest
+                    },
+                ) {
+                    AppNavigation(
+                        navController = navController,
+                        session = session,
+                        onSignOutClick = onSignOutClick,
+                        modifier = Modifier.fillMaxSize(),
                     )
                 }
             }
 
-            Surface(
-                modifier = Modifier
-                    .weight(1f)
-                    .fillMaxHeight()
-                    .then(
-                        if (isCompact) {
-                            Modifier
-                        } else {
-                            Modifier.padding(top = 12.dp, end = 12.dp, bottom = 12.dp)
-                        }
-                    ),
-                shape = if (isCompact) RectangleShape else RoundedCornerShape(24.dp),
-                color = if (isCompact) {
-                    MaterialTheme.colorScheme.surface
-                } else {
-                    MaterialTheme.colorScheme.surfaceContainerLowest
-                },
-            ) {
-                AppNavigation(
-                    navController = navController,
-                    session = session,
-                    onSignOutClick = onSignOutClick,
-                    modifier = Modifier.fillMaxSize(),
+            if (showBottomBar) {
+                FloatingNavigationBar(
+                    modifier = Modifier
+                        .align(Alignment.BottomCenter)
+                        .navigationBarsPadding()
+                        .padding(bottom = 8.dp),
+                    currentDestination = currentDestination,
+                    onNavigate = onNavigate,
                 )
             }
         }

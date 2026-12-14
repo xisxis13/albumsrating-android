@@ -14,7 +14,13 @@
     <!-- Button label -->
     <string name="btn_ok">OK</string>
     <string name="btn_back">Retour</string>
+    <string name="btn_delete">Supprimer</string>
     <string name="btn_label_log_in">Continuer avec Google</string>
     <string name="btn_load_log_in">Connexion en cours...</string>
     <string name="btn_label_log_out">Se déconnecter</string>
+
+    <!-- Search -->
+    <string name="searchbar_placeholder">Titre d\'album ou artiste</string>
+    <string name="search_idle_state">Commencez à taper pour découvrir de nouveaux albums</string>
+    <string name="search_empty_state_title">Aucun résultat</string>
 </resources>
